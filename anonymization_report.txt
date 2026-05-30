@@ -1,6 +1,6 @@
 Anonymous Release Validation Report
 root: .
-scanned_text_files: 34
+scanned_text_files: 35
 warning_count: 0
 
 Warnings:
