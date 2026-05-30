@@ -24,20 +24,35 @@ It does not include:
 4. Render paper-style markdown and LaTeX tables from the output CSV files.
 5. Verify that the release package does not contain common identity leaks.
 
-## Quick Start
+## System Overview
 
-### 1. Install dependencies
+![EDMOND overview](docs/edmond_overview_nocaption.png)
+
+The overview has four main parts.
+
+- Inputs
+  Synthetic campaign logs, external trend-like signals, budget constraints, and a generic LLM interface enter the pipeline.
+- EDMOND Agent
+  The agent builds a structured funnel diagnosis, logs a Plan -> Act -> Observe -> Reflect loop, and emits an action prior rather than final budgets.
+- Optimizer
+  A separate allocator applies business constraints and converts action priors into budget plans.
+- Human-in-the-Loop Outputs
+  The package exports budget plans, proxy performance summaries, logs, and backtest artifacts intended for reviewer inspection.
+
+## Docker Quick Start
+
+All primary instructions in this package are Docker-first.
+
+### 1. Build the container
 
 ```bash
-python -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
+docker compose build
 ```
 
 ### 2. Generate synthetic data
 
 ```bash
-python scripts/generate_synthetic_data.py --config configs/example_config.yaml
+docker compose run --rm edmond python scripts/generate_synthetic_data.py --config configs/example_config.yaml
 ```
 
 This creates:
@@ -48,7 +63,7 @@ This creates:
 ### 3. Run the demo backtest
 
 ```bash
-python scripts/run_demo_backtest.py --config configs/example_config.yaml --out demo_outputs
+docker compose run --rm edmond python scripts/run_demo_backtest.py --config configs/example_config.yaml --out demo_outputs
 ```
 
 This produces:
@@ -61,19 +76,39 @@ This produces:
 ### 4. Export paper tables
 
 ```bash
-python scripts/generate_paper_tables.py --input-dir demo_outputs/tables --output-dir demo_outputs/paper_tables
+docker compose run --rm edmond python scripts/generate_paper_tables.py --input-dir demo_outputs/tables --output-dir demo_outputs/paper_tables
 ```
 
 ### 5. Run the anonymization check
 
 ```bash
-python scripts/check_anonymization.py --root . --output anonymization_report.txt
+docker compose run --rm edmond python scripts/check_anonymization.py --root . --output anonymization_report.txt
+```
+
+### 6. Optional single-command demo run
+
+```bash
+docker compose run --rm edmond
+```
+
+## Local Execution
+
+If Docker is unavailable, local Python execution also works.
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+python scripts/generate_synthetic_data.py --config configs/example_config.yaml
+python scripts/run_demo_backtest.py --config configs/example_config.yaml --out demo_outputs
 ```
 
 ## Repository Structure
 
 - `experiments/paper_pipeline.py`
   Main anonymized paper pipeline for feature construction, forecasting proxies, agent recommendations, budget allocation, evaluation, and artifact export.
+- `Dockerfile`, `docker-compose.yml`
+  Containerized execution path for the full demo workflow.
 - `scripts/generate_synthetic_data.py`
   Creates a small neutral demo dataset for end-to-end execution.
 - `scripts/run_demo_backtest.py`

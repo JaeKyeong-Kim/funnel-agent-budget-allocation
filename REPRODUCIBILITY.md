@@ -17,14 +17,14 @@ This release does not include:
 ## Recommended Reproduction Flow
 
 ```bash
-python -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
-python scripts/generate_synthetic_data.py --config configs/example_config.yaml
-python scripts/run_demo_backtest.py --config configs/example_config.yaml --out demo_outputs
-python scripts/generate_paper_tables.py --input-dir demo_outputs/tables --output-dir demo_outputs/paper_tables
-python scripts/check_anonymization.py --root . --output anonymization_report.txt
+docker compose build
+docker compose run --rm edmond python scripts/generate_synthetic_data.py --config configs/example_config.yaml
+docker compose run --rm edmond python scripts/run_demo_backtest.py --config configs/example_config.yaml --out demo_outputs
+docker compose run --rm edmond python scripts/generate_paper_tables.py --input-dir demo_outputs/tables --output-dir demo_outputs/paper_tables
+docker compose run --rm edmond python scripts/check_anonymization.py --root . --output anonymization_report.txt
 ```
+
+The same workflow can be run locally without Docker, but Docker is the primary path documented for artifact inspection.
 
 ## Included Aggregate Paper Metrics
 

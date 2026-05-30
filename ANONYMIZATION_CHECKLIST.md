@@ -13,3 +13,4 @@
 - Author names, email addresses, usernames, and organization identifiers were removed.
 - The validation script was run and its output saved to `anonymization_report.txt`.
 - A new git repository will be initialized with anonymous commit metadata only.
+- Docker instructions do not require host-specific paths, local credentials, or internal endpoints.

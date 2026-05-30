@@ -402,6 +402,7 @@ def _aggregate_frame(frame: pd.DataFrame, config: PipelineConfig) -> Tuple[pd.Da
     lambda row: _campaign_id(_signature_from_parts(row["campaign_name"], row["segment"], row["channel"], row["region"])),
     axis=1,
   )
+  grouped["campaign_name"] = grouped["anonymized_campaign_id"]
 
   channel_mapping = {
     str(raw_value): _derive_channel(raw_value)
@@ -706,7 +707,7 @@ def predict_target_row(
   return {
     "week": week,
     "campaign_id": target_row["anonymized_campaign_id"],
-    "campaign_name": target_row["campaign_name"],
+    "campaign_name": target_row["anonymized_campaign_id"],
     "anonymized_campaign_id": target_row["anonymized_campaign_id"],
     "segment": target_row["segment"],
     "channel": target_row["channel"],
@@ -1449,21 +1450,21 @@ def _build_error_analysis(error_rows: List[Dict[str, Any]]) -> pd.DataFrame:
 
 def _system_audit_markdown() -> str:
   rows = [
-    ("Weekly campaign data ingestion", "`Backend/app/data_loader.py`, `experiments/paper_pipeline.py`", "Weekly files are preferred; fallback CSV is supported.", "Implemented", "Loader priority in `paper_pipeline.py` and backend config.", "None"),
-    ("Raw GA/order-level feature loading", "`experiments/paper_pipeline.py`", "Reads the 12 required raw columns and logs missing columns.", "Implemented", "Raw schema check + `outputs/data_quality/missing_columns.json`.", "None"),
-    ("Derived feature creation", "`experiments/paper_pipeline.py`", "Creates ISO week, campaign_name, segment, channel, region, conversion_value, estimated metrics, and proxy metrics.", "Implemented", "Feature export in `outputs/data/weekly_campaign_features.csv`.", "None"),
+    ("Weekly campaign data ingestion", "`experiments/paper_pipeline.py`", "Weekly files are preferred; fallback CSV is supported.", "Implemented", "Loader priority in `paper_pipeline.py`.", "None"),
+    ("Raw feature loading", "`experiments/paper_pipeline.py`", "Reads the required raw columns from the configured schema and logs missing columns.", "Implemented", "Raw schema check + `outputs/data_quality/missing_columns.json`.", "None"),
+    ("Derived feature creation", "`experiments/paper_pipeline.py`", "Creates ISO week, anonymized campaign ids, segment, channel, region, conversion value, estimated metrics, and proxy metrics.", "Implemented", "Feature export in `outputs/data/weekly_campaign_features.csv`.", "None"),
     ("Weekly campaign aggregation", "`experiments/paper_pipeline.py`", "Aggregates order-level data to campaign-week rows.", "Implemented", "Grouped export used by all experiments.", "None"),
-    ("ROI/ROAS proxy prediction", "`experiments/paper_pipeline.py`, `Backend/app/services/ml.py`", "Leak-free moving-average proxy predictor is used for paper experiments.", "Implemented", "Backtest predictions in `outputs/predictions/backtest_predictions.csv`.", "None"),
-    ("Holiday/trend adjustment", "`Backend/app/services/holiday_effect.py`, `Backend/app/services/trend_feed.py`, `experiments/paper_pipeline.py`", "Paper pipeline uses deterministic holiday/trend multipliers without future leakage.", "Implemented", "Prediction rows contain `holiday_effect` and `trend_effect`.", "None"),
+    ("ROI/ROAS proxy prediction", "`experiments/paper_pipeline.py`", "Leak-free moving-average proxy predictor is used for paper experiments.", "Implemented", "Backtest predictions in `outputs/predictions/backtest_predictions.csv`.", "None"),
+    ("Holiday/trend adjustment", "`experiments/paper_pipeline.py`", "The release pipeline uses deterministic holiday/trend multipliers without future leakage.", "Implemented", "Prediction rows contain `holiday_effect` and `trend_effect`.", "None"),
     ("Funnel-stage representation", "`experiments/paper_pipeline.py`", "Four-stage funnel state is exported via `build_funnel_state`.", "Implemented", "Unit tests cover stage keys.", "None"),
-    ("LLM-agent reasoning layer", "`Backend/app/services/agent.py`, `experiments/paper_pipeline.py`", "Repository contains an agent service; paper run uses reproducible mock/fallback reasoning.", "Implemented", "Structured JSONL recommendations generated in mock mode.", "None"),
-    ("Tool-use loop: Plan → Act → Observe → Reflect", "`Backend/app/services/agent.py`, `experiments/paper_pipeline.py`", "Tool loop is logged per campaign-week recommendation.", "Implemented", "See `outputs/agent/tool_loop_logs.jsonl`.", "None"),
+    ("LLM-agent reasoning layer", "`experiments/paper_pipeline.py`", "The release package uses reproducible mock/fallback reasoning.", "Implemented", "Structured JSONL recommendations generated in mock mode.", "None"),
+    ("Tool-use loop: Plan → Act → Observe → Reflect", "`experiments/paper_pipeline.py`", "Tool loop is logged per campaign-week recommendation.", "Implemented", "See `outputs/agent/tool_loop_logs.jsonl`.", "None"),
     ("Structured funnel diagnosis", "`experiments/paper_pipeline.py`", "Fallback diagnosis emits bottleneck stage, evidence, risks, and confidence.", "Implemented", "See `outputs/agent/agent_recommendations.jsonl`.", "None"),
     ("Action-prior generation", "`experiments/paper_pipeline.py`", "Action priors are separated from final budgets.", "Implemented", "Action prior and budget plan are exported independently.", "None"),
-    ("Constraint-aware budget allocator", "`Backend/app/services/optimizer.py`, `experiments/paper_pipeline.py`", "Legacy optimizer remains app-facing; paper pipeline uses explicit paper-safe constraint allocation.", "Implemented", "Budget plans and constraint metrics exported.", "Backend optimizer still uses legacy field names, but experiment outputs are paper-safe."),
-    ("Human review workflow", "`Backend/app/main.py`, `Backend/app/data_loader.py`, `experiments/paper_pipeline.py`", "App workflow supports approval; experiment run packages human eval templates only.", "Partially Implemented", "Human evaluation package exists, but no ratings were collected.", "Collect reviewer ratings to replace `UNAVAILABLE`."),
-    ("Feedback memory or history logs", "`Backend/app/services/history.py`, `experiments/paper_pipeline.py`", "Feedback memory is exported with `human_action=unavailable` when no reviewer data exists.", "Implemented", "See `outputs/feedback/feedback_memory.jsonl`.", "None"),
-    ("Retrospective backtesting", "`experiments/run_backtest.py`, `experiments/paper_pipeline.py`", "Walk-forward backtest uses history < t to predict/evaluate week t.", "Implemented", "Protocol documented in report and verified by tests.", "None"),
+    ("Constraint-aware budget allocator", "`experiments/paper_pipeline.py`", "The release pipeline uses explicit constraint-aware allocation separated from agent reasoning.", "Implemented", "Budget plans and constraint metrics exported.", "None"),
+    ("Human review workflow", "`experiments/paper_pipeline.py`", "The release package exports human evaluation templates only.", "Partially Implemented", "Human evaluation package exists, but no ratings were collected.", "Collect reviewer ratings to replace `UNAVAILABLE`."),
+    ("Feedback memory or history logs", "`experiments/paper_pipeline.py`", "Feedback memory is exported with `human_action=unavailable` when no reviewer data exists.", "Implemented", "See `outputs/feedback/feedback_memory.jsonl`.", "None"),
+    ("Retrospective backtesting", "`scripts/run_demo_backtest.py`, `experiments/paper_pipeline.py`", "Walk-forward backtest uses history < t to predict/evaluate week t.", "Implemented", "Protocol documented in report and reproducible from the packaged scripts.", "None"),
     ("Baseline methods", "`experiments/paper_pipeline.py`", "Historical, rule-based, forecast-only, optimizer-only, LLM-only, and EDMOND AI are all run.", "Implemented", "See `outputs/tables/main_results.csv`.", "None"),
     ("Paper-ready tables", "`experiments/paper_pipeline.py`", "CSV and LaTeX exports are generated for all required tables.", "Implemented", "Outputs in `outputs/tables/` and `outputs/latex/`.", "None"),
     ("Paper-ready figures", "`experiments/paper_pipeline.py`", "Backtest, constraint, and ablation figures are generated; human-eval figure is omitted without ratings.", "Implemented", "PDF/PNG files exist in `outputs/figures/`.", "Collect ratings to add human-eval figure."),
@@ -1494,8 +1495,8 @@ def _experiment_report_markdown(
     "# Experiment Report",
     "",
     "## 1. Repository Audit Summary",
-    "- The paper-facing experiment pipeline was rebuilt in `experiments/paper_pipeline.py` so the exports follow allocation-safe terminology and reproducible mock-LLM behavior.",
-    "- Existing backend modules remain useful for the demo app, but paper exports now come from the audit-aligned experiment pipeline.",
+    "- The paper-facing experiment pipeline is packaged in `experiments/paper_pipeline.py` so the exports follow allocation-safe terminology and reproducible mock-LLM behavior.",
+    "- This anonymous release only references components shipped in the artifact package.",
     "",
     "## 2. Dataset Loading Behavior",
     f"- Weekly files first: `{config.weekly_data_path.relative_to(ROOT)}`.",
@@ -1507,6 +1508,7 @@ def _experiment_report_markdown(
     "",
     "## 4. Derived Feature Schema",
     "- The normalized dataset uses `week`, `campaign_name`, `anonymized_campaign_id`, `segment`, `channel`, `region`, `conversion_value`, `conversions`, `estimated_clicks`, `estimated_impressions`, `estimated_spend`, `roi_proxy`, `roas_proxy`, `ctr_proxy`, `cvr_proxy`, `predicted_roi_proxy`, `predicted_roas_proxy`, `prediction_confidence`, `holiday_effect`, and `trend_effect`.",
+    "- In this release package, `campaign_name` is overwritten with the anonymized campaign identifier before export.",
     "",
     "## 5. Dataset Summary",
     "```text",
@@ -1572,9 +1574,10 @@ def _experiment_report_markdown(
     "",
     "## 19. Exact Commands Used",
     "```bash",
-    ". .venv/bin/activate",
-    "python experiments/run_backtest.py --config configs/backtest.yaml --out outputs/",
-    "pytest tests/",
+    "docker compose build",
+    "docker compose run --rm edmond python scripts/generate_synthetic_data.py --config configs/example_config.yaml",
+    "docker compose run --rm edmond python scripts/run_demo_backtest.py --config configs/example_config.yaml --out demo_outputs",
+    "docker compose run --rm edmond python scripts/generate_paper_tables.py --input-dir demo_outputs/tables --output-dir demo_outputs/paper_tables",
     "```",
     "",
   ]

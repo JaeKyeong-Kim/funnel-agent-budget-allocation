@@ -23,6 +23,11 @@ TEXT_EXTENSIONS = {
   ".gitignore",
 }
 
+TEXT_FILENAMES = {
+  "Dockerfile",
+  ".dockerignore",
+}
+
 SKIP_DIRS = {".git", ".venv", "node_modules", "__pycache__", "dist", "build"}
 SKIP_FILES = {"anonymization_report.txt", "check_anonymization.py"}
 
@@ -51,7 +56,7 @@ def _iter_text_files(root: Path):
       continue
     if path.name in SKIP_FILES:
       continue
-    if path.suffix.lower() not in TEXT_EXTENSIONS and path.name not in TEXT_EXTENSIONS:
+    if path.suffix.lower() not in TEXT_EXTENSIONS and path.name not in TEXT_EXTENSIONS and path.name not in TEXT_FILENAMES:
       continue
     yield path
 
