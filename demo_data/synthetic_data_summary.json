@@ -1,0 +1,8 @@
+{
+  "rows": 1008,
+  "weeks": 12,
+  "campaigns": 14,
+  "events_per_campaign_week": 6,
+  "flat_path": "demo_data/synthetic_orders.csv",
+  "weekly_dir": "demo_data/weekly"
+}

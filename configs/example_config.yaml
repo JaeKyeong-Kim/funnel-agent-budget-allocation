@@ -1,0 +1,28 @@
+dataset_root: demo_data/
+weekly_data_path: demo_data/weekly/
+fallback_dataset_path: demo_data/synthetic_orders.csv
+output_dir: demo_outputs/
+
+date_column: event_date
+campaign_column: campaign_id
+source_medium_column: source_medium
+segment_column: segment_label
+zip_column: region_code
+purchase_revenue_column: revenue
+net_sales_column: net_sales
+gross_sales_column: gross_sales
+conversions_column: conversions
+quantity_column: quantity
+items_column: items
+discount_column: discount
+
+use_weekly_files_first: true
+use_external_signals: true
+use_llm_agent: true
+use_reflection: true
+use_optimizer: true
+mock_llm: true
+random_seed: 42
+
+start_week: null
+end_week: null

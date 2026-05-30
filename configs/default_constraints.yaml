@@ -1,0 +1,7 @@
+total_weekly_budget_mode: historical_total_estimated_spend
+minimum_campaign_spend: 0.0
+maximum_campaign_spend_multiplier: 2.0
+budget_change_limit_pct: 0.30
+locked_campaigns: []
+channel_budget_limits: {}
+region_budget_limits: {}

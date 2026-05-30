@@ -1,0 +1,12 @@
+property,value,notes
+evaluation_period,2024-W01 to 2025-W44,Weekly walk-forward backtest period
+num_raw_records,2146507,Raw order-level records loaded from Dataset
+num_campaigns,2768,Unique anonymized campaign ids
+num_campaign_week_records,25564,Aggregated campaign-week rows
+num_segments,4,Unique customer segments
+num_channels,7,Rule-based channel buckets
+num_regions,5,Zip-prefix region buckets
+num_backtest_rounds,95,Walk-forward rounds
+uses_estimated_clicks,True,Derived from order-level fields
+uses_estimated_impressions,True,Derived from order-level fields
+uses_estimated_spend,True,Derived from order-level fields

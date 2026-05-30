@@ -1,0 +1,181 @@
+{
+  "dataset": {
+    "evaluation_period": "2024-W01 to 2025-W44",
+    "num_raw_records": 2146507,
+    "num_campaigns": 2768,
+    "num_campaign_week_records": 25564,
+    "num_backtest_rounds": 95
+  },
+  "prediction_metrics": {
+    "MAE_ROI_PROXY": 0.41321,
+    "RMSE_ROI_PROXY": 5.564676,
+    "MAPE_ROI_PROXY": 0.188802,
+    "MAE_ROAS_PROXY": 0.41321,
+    "RMSE_ROAS_PROXY": 5.564676,
+    "MAPE_ROAS_PROXY": 0.11834
+  },
+  "main_results": {
+    "historical": {
+      "predicted_roas_proxy": 2.8925,
+      "realized_roas_proxy": 2.6264,
+      "predicted_roi_proxy": 1.8925,
+      "realized_roi_proxy": 1.6264,
+      "constraint_satisfaction_rate": 0.9338,
+      "budget_utilization_rate": 1.0,
+      "budget_volatility": 103.68,
+      "planning_time_seconds": 0.001149,
+      "human_preference_rate": "UNAVAILABLE",
+      "notes": "Proxy-based retrospective evaluation."
+    },
+    "rule_based": {
+      "predicted_roas_proxy": 2.8934,
+      "realized_roas_proxy": 2.6266,
+      "predicted_roi_proxy": 1.8934,
+      "realized_roi_proxy": 1.6266,
+      "constraint_satisfaction_rate": 0.9233,
+      "budget_utilization_rate": 1.0,
+      "budget_volatility": 103.71,
+      "planning_time_seconds": 0.001227,
+      "human_preference_rate": "UNAVAILABLE",
+      "notes": "Proxy-based retrospective evaluation."
+    },
+    "forecast_only": {
+      "predicted_roas_proxy": 3.1032,
+      "realized_roas_proxy": 2.613,
+      "predicted_roi_proxy": 2.1032,
+      "realized_roi_proxy": 1.613,
+      "constraint_satisfaction_rate": 0.7227,
+      "budget_utilization_rate": 1.0,
+      "budget_volatility": 196.99,
+      "planning_time_seconds": 0.001312,
+      "human_preference_rate": "UNAVAILABLE",
+      "notes": "Proxy-based retrospective evaluation."
+    },
+    "optimizer_only": {
+      "predicted_roas_proxy": 2.8926,
+      "realized_roas_proxy": 2.6264,
+      "predicted_roi_proxy": 1.8926,
+      "realized_roi_proxy": 1.6264,
+      "constraint_satisfaction_rate": 0.9338,
+      "budget_utilization_rate": 1.0,
+      "budget_volatility": 103.68,
+      "planning_time_seconds": 0.001125,
+      "human_preference_rate": "UNAVAILABLE",
+      "notes": "Proxy-based retrospective evaluation."
+    },
+    "llm_only": {
+      "predicted_roas_proxy": 2.8089,
+      "realized_roas_proxy": 2.6155,
+      "predicted_roi_proxy": 1.8089,
+      "realized_roi_proxy": 1.6155,
+      "constraint_satisfaction_rate": 0.688,
+      "budget_utilization_rate": 0.9594,
+      "budget_volatility": 128.46,
+      "planning_time_seconds": 0.001248,
+      "human_preference_rate": "UNAVAILABLE",
+      "notes": "Proxy-based retrospective evaluation."
+    },
+    "edmond_ai": {
+      "predicted_roas_proxy": 3.2097,
+      "realized_roas_proxy": 2.6207,
+      "predicted_roi_proxy": 2.2097,
+      "realized_roi_proxy": 1.6207,
+      "constraint_satisfaction_rate": 0.7791,
+      "budget_utilization_rate": 1.0,
+      "budget_volatility": 276.12,
+      "planning_time_seconds": 0.001203,
+      "human_preference_rate": "UNAVAILABLE",
+      "notes": "Proxy-based retrospective evaluation."
+    }
+  },
+  "human_eval": {
+    "status": "UNAVAILABLE"
+  },
+  "ablation": {
+    "full_edmond_ai": {
+      "predicted_roas_proxy": 3.2097,
+      "realized_roas_proxy": 2.6207,
+      "constraint_satisfaction_rate": 0.7791,
+      "budget_volatility": 276.12,
+      "human_preference_rate": "UNAVAILABLE",
+      "delta_vs_full": 0.0,
+      "notes": "Prediction + funnel diagnosis + action prior + reflection + constraint allocator."
+    },
+    "without_funnel_decomposition": {
+      "predicted_roas_proxy": 2.7812,
+      "realized_roas_proxy": 2.6203,
+      "constraint_satisfaction_rate": 0.5557,
+      "budget_volatility": 151.31,
+      "human_preference_rate": "UNAVAILABLE",
+      "delta_vs_full": -0.0004,
+      "notes": "Funnel state collapsed to flat ROI ranking."
+    },
+    "without_llm_reasoning": {
+      "predicted_roas_proxy": 3.1032,
+      "realized_roas_proxy": 2.613,
+      "constraint_satisfaction_rate": 0.7227,
+      "budget_volatility": 196.99,
+      "human_preference_rate": "UNAVAILABLE",
+      "delta_vs_full": -0.0077,
+      "notes": "Action prior removed; allocator receives neutral hold signal."
+    },
+    "without_external_signals": {
+      "predicted_roas_proxy": 3.2097,
+      "realized_roas_proxy": 2.6207,
+      "constraint_satisfaction_rate": 0.7791,
+      "budget_volatility": 276.12,
+      "human_preference_rate": "UNAVAILABLE",
+      "delta_vs_full": 0.0,
+      "notes": "Holiday and trend multipliers set to neutral."
+    },
+    "without_reflection": {
+      "predicted_roas_proxy": 3.2097,
+      "realized_roas_proxy": 2.6207,
+      "constraint_satisfaction_rate": 0.7791,
+      "budget_volatility": 276.12,
+      "human_preference_rate": "UNAVAILABLE",
+      "delta_vs_full": 0.0,
+      "notes": "Reflection stage disabled."
+    },
+    "without_constraint_allocator": {
+      "predicted_roas_proxy": 2.8089,
+      "realized_roas_proxy": 2.6155,
+      "constraint_satisfaction_rate": 0.688,
+      "budget_volatility": 128.46,
+      "human_preference_rate": "UNAVAILABLE",
+      "delta_vs_full": -0.0052,
+      "notes": "Constraint-aware allocator disabled after action prior generation."
+    }
+  },
+  "runtime": {
+    "planning_time_seconds_mean": {
+      "historical": 0.001149,
+      "rule_based": 0.001227,
+      "forecast_only": 0.001312,
+      "optimizer_only": 0.001125,
+      "llm_only": 0.001248,
+      "edmond_ai": 0.001203
+    }
+  },
+  "constraint_metrics": {
+    "mean_by_method": {
+      "edmond_ai": 0.7791052631578947,
+      "forecast_only": 0.7226515789473684,
+      "historical": 0.933801052631579,
+      "llm_only": 0.6879673684210525,
+      "optimizer_only": 0.933801052631579,
+      "rule_based": 0.9232947368421052
+    }
+  },
+  "data_quality": {
+    "uses_estimated_clicks": true,
+    "uses_estimated_impressions": true,
+    "uses_estimated_spend": true
+  },
+  "missing_or_unavailable": [
+    "human_preference_rate",
+    "human_review_edits",
+    "manual_planning_time",
+    "causal_uplift"
+  ]
+}

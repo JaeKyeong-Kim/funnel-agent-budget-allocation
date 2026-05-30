@@ -1,0 +1,5 @@
+error_type,num_cases,example_campaign_id,example_week,description,suggested_fix
+constraint_conflict,28,campaign_00c6ac14a908,2024-W05,LLM-only action priors produced a plan-level constraint violation.,Keep the constraint-aware allocator in the final decision path.
+noisy_low_volume,13469,campaign_00a062a146c5,2024-W02,High proxy return on very low spend is unstable.,Gate aggressive reallocation behind higher volume thresholds.
+optimizer_infeasibility,87,campaign_00a062a146c5,2024-W02,Removing the constraint allocator reduced feasibility in walk-forward backtesting.,Retain the separate allocator in the production decision path.
+prediction_error,1,campaign_711127a57227,2025-W24,Prediction confidence is low because campaign history is sparse or volatile.,Increase smoothing or aggregate at a higher level for sparse campaigns.

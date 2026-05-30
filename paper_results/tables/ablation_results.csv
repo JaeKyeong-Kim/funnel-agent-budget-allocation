@@ -1,0 +1,7 @@
+variant,predicted_roas_proxy,realized_roas_proxy,constraint_satisfaction_rate,budget_volatility,human_preference_rate,delta_vs_full,notes
+full_edmond_ai,3.2097,2.6207,0.7791,276.12,UNAVAILABLE,0.0,Prediction + funnel diagnosis + action prior + reflection + constraint allocator.
+without_funnel_decomposition,2.7812,2.6203,0.5557,151.31,UNAVAILABLE,-0.0004,Funnel state collapsed to flat ROI ranking.
+without_llm_reasoning,3.1032,2.613,0.7227,196.99,UNAVAILABLE,-0.0077,Action prior removed; allocator receives neutral hold signal.
+without_external_signals,3.2097,2.6207,0.7791,276.12,UNAVAILABLE,0.0,Holiday and trend multipliers set to neutral.
+without_reflection,3.2097,2.6207,0.7791,276.12,UNAVAILABLE,0.0,Reflection stage disabled.
+without_constraint_allocator,2.8089,2.6155,0.688,128.46,UNAVAILABLE,-0.0052,Constraint-aware allocator disabled after action prior generation.

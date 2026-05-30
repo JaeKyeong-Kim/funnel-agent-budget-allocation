@@ -1,0 +1,5 @@
+method,interpretability,actionability,trustworthiness,editing_effort,preference_rate,notes
+edmond_ai,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,Human ratings were not collected in this run.
+llm_only,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,Human ratings were not collected in this run.
+optimizer_only,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,Human ratings were not collected in this run.
+rule_based,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,Human ratings were not collected in this run.

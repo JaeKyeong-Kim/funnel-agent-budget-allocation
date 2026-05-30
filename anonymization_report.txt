@@ -1,0 +1,7 @@
+Anonymous Release Validation Report
+root: .
+scanned_text_files: 34
+warning_count: 0
+
+Warnings:
+- none
