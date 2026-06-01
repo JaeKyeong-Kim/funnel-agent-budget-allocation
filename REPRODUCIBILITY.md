@@ -2,29 +2,32 @@
 
 ## Scope
 
-This release is designed for anonymous artifact inspection. It supports:
-- synthetic data generation with the same schema family used by the paper pipeline
-- walk-forward retrospective backtesting on synthetic data
-- regeneration of paper-style aggregate tables from CSV outputs
-- review of aggregate metrics reported in `paper_results/`
+This release supports both:
+- interactive application execution with user-supplied data
+- synthetic reproduction of the paper-oriented retrospective pipeline
 
-This release does not include:
+This release still does not include:
 - proprietary enterprise datasets
 - external API credentials
-- production dashboards or deployment assets
 - non-anonymized logs or screenshots
 
 ## Recommended Reproduction Flow
 
 ```bash
 docker compose build
-docker compose run --rm edmond python scripts/generate_synthetic_data.py --config configs/example_config.yaml
-docker compose run --rm edmond python scripts/run_demo_backtest.py --config configs/example_config.yaml --out demo_outputs
-docker compose run --rm edmond python scripts/generate_paper_tables.py --input-dir demo_outputs/tables --output-dir demo_outputs/paper_tables
-docker compose run --rm edmond python scripts/check_anonymization.py --root . --output anonymization_report.txt
+docker compose up --build
 ```
 
-The same workflow can be run locally without Docker, but Docker is the primary path documented for artifact inspection.
+For paper reproduction without a user dataset:
+
+```bash
+python scripts/generate_synthetic_data.py --config configs/example_config.yaml
+python scripts/run_demo_backtest.py --config configs/example_config.yaml --out demo_outputs
+python scripts/generate_paper_tables.py --input-dir demo_outputs/tables --output-dir demo_outputs/paper_tables
+python scripts/check_anonymization.py --root . --output anonymization_report.txt
+```
+
+Docker is the primary path for the interactive application. The paper pipeline can also be run locally.
 
 ## Included Aggregate Paper Metrics
 

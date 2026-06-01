@@ -1,150 +1,258 @@
-# EDMOND AI Anonymous Reproducibility Package
+# EDMOND AI Anonymous Artifact Repository
 
 This repository is an anonymous artifact package for the EDMOND AI EMNLP Industry Track submission.
 
-It includes:
-- anonymized pipeline code for preprocessing, walk-forward backtesting, and paper table generation
-- an example configuration with synthetic paths only
-- a synthetic data generator and demo runner
-- aggregate paper metrics and tables that do not expose raw enterprise data
-- an anonymization validation script and report
+It supports two use cases:
+- application mode: run the backend and frontend and inspect the same end-user workflow shown in the paper
+- reproducibility mode: run the synthetic backtest pipeline and regenerate paper-style aggregate outputs
 
-It does not include:
-- proprietary enterprise data
-- API keys or environment-specific secrets
-- internal endpoints, screenshots, or branding assets
-- unrelated product code not needed for paper reproduction
-- original repository history
+If a user provides a dataset with the required schema, this package launches the same application structure included in the development system: overview, prediction panels, EDMOND agent analysis, optimization controls, week comparison, approval flow, and backtest views. If a user also provides `OPENAI_API_KEY`, the LLM-backed analysis paths are enabled. Without that key, the application still runs with fallback logic.
 
-## What A User Can Do With This Package
+## What Is Included
 
-1. Inspect the anonymized source code used for the paper pipeline.
-2. Generate a small synthetic dataset with the same schema family as the private source data.
-3. Run a retrospective backtest on the synthetic dataset.
-4. Render paper-style markdown and LaTeX tables from the output CSV files.
-5. Verify that the release package does not contain common identity leaks.
+- `Backend/`
+  FastAPI backend for campaign ingestion, forecasting, agent analysis, optimization, approval flow, and backtesting.
+- `Frontend/`
+  React application for the interactive budget-planning workflow.
+- `docker-compose.yml`
+  Docker-first application launcher.
+- `scripts/`
+  Utility scripts for synthetic data, backtesting, table export, anonymization checks, and weekly dataset splitting.
+- `experiments/`
+  Paper-oriented retrospective pipeline.
+- `paper_results/`
+  Aggregate anonymized paper outputs.
+- `docs/edmond_overview_nocaption.png`
+  High-level system overview image.
+
+## What A User Needs
+
+To run the interactive application with their own data, a user needs:
+- Docker Desktop or Docker Engine with Docker Compose
+- a compatible campaign CSV placed at `Dataset/campaign_data.csv`
+- optionally, `OPENAI_API_KEY` for full LLM-driven analysis and chat
+- optionally, `NEWSAPI_KEY` for live external trend enrichment
+
+Without `OPENAI_API_KEY`, the application still runs and uses offline fallback analysis.
 
 ## System Overview
 
 ![EDMOND overview](docs/edmond_overview_nocaption.png)
 
-The overview has four main parts.
+The system has four major parts:
 
 - Inputs
-  Synthetic campaign logs, external trend-like signals, budget constraints, and a generic LLM interface enter the pipeline.
+  Campaign data, external signals, and business constraints are loaded into the backend.
 - EDMOND Agent
-  The agent builds a structured funnel diagnosis, logs a Plan -> Act -> Observe -> Reflect loop, and emits an action prior rather than final budgets.
+  The agent reads campaign state, calls tools, produces funnel diagnosis, and proposes action priors.
 - Optimizer
-  A separate allocator applies business constraints and converts action priors into budget plans.
-- Human-in-the-Loop Outputs
-  The package exports budget plans, proxy performance summaries, logs, and backtest artifacts intended for reviewer inspection.
+  The optimizer converts action priors into feasible budget recommendations under constraints.
+- Outputs
+  The UI shows recommendations, explanations, histories, comparisons, and approval states.
 
-## Docker Quick Start
+## Quick Start For End Users
 
-All primary instructions in this package are Docker-first.
+### 1. Prepare environment variables
 
-### 1. Build the container
+Copy the template:
 
 ```bash
-docker compose build
+cp .env.example .env
 ```
 
-### 2. Generate synthetic data
+Minimal `.env`:
+
+```env
+OPENAI_API_KEY=
+NEWSAPI_KEY=
+```
+
+Notes:
+- `OPENAI_API_KEY` is optional but recommended.
+- If `OPENAI_API_KEY` is empty, the app runs in offline fallback mode.
+- `NEWSAPI_KEY` is optional.
+
+### 2. Add your dataset
+
+Create a local dataset directory and put your flat CSV there:
 
 ```bash
-docker compose run --rm edmond python scripts/generate_synthetic_data.py --config configs/example_config.yaml
+mkdir -p Dataset
+```
+
+Required file location:
+
+```text
+Dataset/campaign_data.csv
+```
+
+If you already have data prepared for the original development repository, this anonymous package expects the same CSV schema, but with the filename `campaign_data.csv` instead of the original private filename.
+
+Required columns for application mode:
+- `order_date`
+- `Customer_ID`
+- `order_ID`
+- `Zip code`
+- `customer_order_type`
+- `Items`
+- `Quantity`
+- `gross_sales`
+- `net_sales`
+- `Discount`
+- `ESUITE`
+- `ColorPlay`
+- `Stylist assigned`
+- `Number of Accounts with same email`
+- `OtherCustomerID_Same_Email`
+- `First_Order_Date`
+- `Last Order date prior to this order`
+- `Session campaign`
+- `Session source / medium`
+- `Ecommerce purchases`
+- `Purchase revenue`
+
+Minimum columns that are strictly consumed by the current backend processing path:
+- `order_date`
+- `Session campaign`
+- `Session source / medium`
+- `customer_order_type`
+- `Zip code`
+- `Purchase revenue`
+- `net_sales`
+- `gross_sales`
+- `Ecommerce purchases`
+- `Quantity`
+- `Items`
+- `Discount`
+
+For large datasets, split the CSV by week before starting Docker:
+
+```bash
+python scripts/split_data_simple.py
 ```
 
 This creates:
-- `demo_data/synthetic_orders.csv`
-- `demo_data/weekly/*.csv`
-- `demo_data/synthetic_data_summary.json`
+- `Dataset/weekly/*.csv`
+- `Dataset/weekly/_weekly_summary.txt`
 
-### 3. Run the demo backtest
+The backend automatically uses weekly files if they exist.
+
+### 3. Start the application
 
 ```bash
-docker compose run --rm edmond python scripts/run_demo_backtest.py --config configs/example_config.yaml --out demo_outputs
+docker compose up --build
 ```
 
-This produces:
-- weekly feature exports
-- prediction files
-- agent traces
-- aggregate metrics
-- paper tables and figure inputs
+This starts:
+- backend on port `8000`
+- frontend on port `5173`
 
-### 4. Export paper tables
+### 4. Open the UI
+
+Open the frontend in your browser using the host and port exposed by Docker Compose.
+
+With the default compose file:
+- frontend port: `5173`
+- backend API port: `8000`
+
+If the stack starts correctly and the dataset schema matches, the visible UI should match the application structure described in the original system:
+- overview and dataset status
+- ML and heuristic predictions
+- EDMOND analysis and recommendations
+- constraint-aware optimization
+- week-to-week comparison
+- approval workflow
+- retrospective reporting
+
+### 5. Verify that the application is healthy
+
+From another terminal:
 
 ```bash
-docker compose run --rm edmond python scripts/generate_paper_tables.py --input-dir demo_outputs/tables --output-dir demo_outputs/paper_tables
+docker compose ps
+docker compose port backend 8000
 ```
 
-### 5. Run the anonymization check
+If the dataset is loaded correctly, the backend health endpoint reports:
+- status
+- dataset path
+- number of loaded weeks
+
+## User Workflow
+
+The application is organized around the same operational workflow described in the paper.
+
+### Data Overview
+
+- load available weeks
+- inspect campaign rows and summary statistics
+- verify that the dataset was ingested correctly
+
+### AI Insights And Recommendations
+
+- view predicted metrics
+- inspect agent explanations and funnel diagnoses
+- see offline fallback analysis if no LLM key is configured
+
+### Budget Allocation
+
+- edit constraints
+- trigger optimization
+- compare baseline and optimized plans
+
+### Week-to-Week Planning
+
+- review next-period scenario changes
+- compare weeks and observe projected budget shifts
+
+### Review And Approve
+
+- inspect proposed plans
+- review history and workflow state
+- approve or modify allocations
+
+### Backtest
+
+- run or inspect retrospective performance summaries
+
+## Dataset Schema
+
+The backend expects a flat CSV that follows the same schema family as the original application data. For the interactive app, the safest assumption is that users should provide the exact column set listed above.
+
+Core derived fields are built from:
+- `order_date` for ISO week creation
+- `Session campaign` and `Session source / medium` for campaign labeling and channel inference
+- `customer_order_type` for segment inference
+- `Zip code` for region bucketing
+- `Purchase revenue`, `net_sales`, `gross_sales`, `Ecommerce purchases`, `Quantity`, `Items`, and `Discount` for conversion value, spend proxy, clicks, impressions, ROI, and ROAS
+
+See:
+- `DATASET_OVERVIEW.md`
+- `Backend/app/config.py`
+- `Backend/app/data_loader.py`
+- `scripts/generate_synthetic_data.py`
+
+## Reproducibility Mode
+
+The repository also includes a paper-oriented synthetic pipeline:
 
 ```bash
-docker compose run --rm edmond python scripts/check_anonymization.py --root . --output anonymization_report.txt
-```
-
-### 6. Optional single-command demo run
-
-```bash
-docker compose run --rm edmond
-```
-
-## Local Execution
-
-If Docker is unavailable, local Python execution also works.
-
-```bash
-python -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
 python scripts/generate_synthetic_data.py --config configs/example_config.yaml
 python scripts/run_demo_backtest.py --config configs/example_config.yaml --out demo_outputs
+python scripts/generate_paper_tables.py --input-dir demo_outputs/tables --output-dir demo_outputs/paper_tables
 ```
 
-## Repository Structure
+## Files To Read First
 
-- `experiments/paper_pipeline.py`
-  Main anonymized paper pipeline for feature construction, forecasting proxies, agent recommendations, budget allocation, evaluation, and artifact export.
-- `Dockerfile`, `docker-compose.yml`
-  Containerized execution path for the full demo workflow.
-- `scripts/generate_synthetic_data.py`
-  Creates a small neutral demo dataset for end-to-end execution.
-- `scripts/run_demo_backtest.py`
-  Runs the full pipeline on the synthetic dataset.
-- `scripts/generate_paper_tables.py`
-  Converts aggregate CSV outputs into markdown and LaTeX tables.
-- `scripts/check_anonymization.py`
-  Scans the repository for likely identity leaks.
-- `configs/example_config.yaml`
-  Example config using only synthetic paths and placeholder-friendly column names.
-- `paper_results/`
-  Aggregate metrics from the paper-ready run.
-- `demo_data/`
-  Included synthetic sample data for immediate execution.
+- `USER_GUIDE.md`
+- `DATASET_OVERVIEW.md`
+- `REPRODUCIBILITY.md`
+- `ANONYMIZATION_CHECKLIST.md`
 
-## Aggregate Results Included
+## Important Notes
 
-The following anonymized aggregate artifacts are included:
-- `paper_results/paper_numbers.json`
-- `paper_results/tables/dataset_summary.csv`
-- `paper_results/tables/main_results.csv`
-- `paper_results/tables/ablation_results.csv`
-- `paper_results/tables/human_evaluation.csv`
-- `paper_results/tables/error_analysis.csv`
-- `paper_results/metrics/prediction_metrics.json`
-- `paper_results/metrics/constraint_metrics.csv`
-
-## Dataset Overview
-
-See `DATASET_OVERVIEW.md` for a description of:
-- the private source data at a high level
-- the anonymized schema family exposed in this package
-- the synthetic sample dataset included here
-
-## Notes
-
-- The shipped aggregate paper files contain no raw customer, campaign, or company identifiers.
-- The demo workflow does not require external APIs.
-- The included synthetic data is for artifact inspection only and is not intended to match private production distributions exactly.
+- This repository does not include proprietary enterprise data.
+- Aggregate paper files in `paper_results/` are anonymized summaries only.
+- The interactive application can run without live LLM access, but the richest agent behavior requires `OPENAI_API_KEY`.
+- The exact business outcomes depend on the user-provided dataset.
+- A user will not see a valid app state with an arbitrary CSV; the dataset must match the required schema.

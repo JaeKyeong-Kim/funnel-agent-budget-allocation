@@ -1,7 +1,35 @@
 Anonymous Release Validation Report
 root: .
-scanned_text_files: 38
-warning_count: 0
+scanned_text_files: 66
+warning_count: 29
 
 Warnings:
-- none
+- USER_GUIDE.md: raw_dataset_filename: Dataset/
+- USER_GUIDE.md: raw_dataset_filename: Dataset/weekly/
+- USER_GUIDE.md: raw_dataset_filename: Dataset/
+- USER_GUIDE.md: raw_dataset_filename: Dataset/weekly/
+- USER_GUIDE.md: dotenv_reference: .env.example
+- USER_GUIDE.md: dotenv_reference: .env
+- USER_GUIDE.md: dotenv_reference: `.env
+- USER_GUIDE.md: dotenv_reference: `.env
+- USER_GUIDE.md: dotenv_reference: `.env
+- DATASET_OVERVIEW.md: raw_dataset_filename: Dataset/
+- README.md: raw_dataset_filename: Dataset/
+- README.md: raw_dataset_filename: Dataset/
+- README.md: raw_dataset_filename: Dataset/weekly/
+- README.md: raw_dataset_filename: Dataset/weekly/
+- README.md: dotenv_reference: .env.example
+- README.md: dotenv_reference: .env
+- README.md: dotenv_reference: `.env
+- .gitignore: raw_dataset_filename: Dataset/
+- docker-compose.yml: raw_dataset_filename: Dataset/
+- scripts/split_data_simple.py: raw_dataset_filename: Dataset/
+- scripts/split_data_simple.py: raw_dataset_filename: Dataset/
+- Backend/app/config.py: raw_dataset_filename: Dataset/
+- Backend/app/data_loader.py: raw_dataset_filename: Dataset/weekly/
+- Backend/app/db_adapter.py: raw_dataset_filename: Dataset/weekly/
+- Backend/app/db_adapter.py: raw_dataset_filename: Dataset/weekly/
+- Backend/app/db_adapter.py: raw_dataset_filename: Dataset/
+- Backend/app/main.py: raw_dataset_filename: Dataset/weekly/
+- Backend/app/main.py: raw_dataset_filename: Dataset/weekly/
+- Backend/app/main.py: raw_dataset_filename: Dataset/weekly/

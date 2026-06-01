@@ -9,19 +9,44 @@ This repository does not contain the original enterprise dataset used in the stu
 
 The private source data used in the paper is transaction-level marketing performance data aggregated into campaign-week records during preprocessing.
 
-At a high level, the pipeline expects fields corresponding to:
-- event date
-- campaign identifier or campaign label
-- source-medium or acquisition channel descriptor
-- segment label
-- coarse region code
-- revenue
-- net sales
-- gross sales
-- conversions
-- quantity
-- items
-- discount
+For the interactive application, the anonymous release preserves the same backend ingestion logic as the development system. That means application mode expects the same column family, with the flat file renamed to `Dataset/campaign_data.csv`.
+
+Expected application columns:
+- `order_date`
+- `Customer_ID`
+- `order_ID`
+- `Zip code`
+- `customer_order_type`
+- `Items`
+- `Quantity`
+- `gross_sales`
+- `net_sales`
+- `Discount`
+- `ESUITE`
+- `ColorPlay`
+- `Stylist assigned`
+- `Number of Accounts with same email`
+- `OtherCustomerID_Same_Email`
+- `First_Order_Date`
+- `Last Order date prior to this order`
+- `Session campaign`
+- `Session source / medium`
+- `Ecommerce purchases`
+- `Purchase revenue`
+
+Columns directly consumed by `Backend/app/data_loader.py`:
+- `order_date`
+- `Session campaign`
+- `Session source / medium`
+- `customer_order_type`
+- `Zip code`
+- `Purchase revenue`
+- `net_sales`
+- `gross_sales`
+- `Ecommerce purchases`
+- `Quantity`
+- `Items`
+- `Discount`
 
 The released package does not include:
 - raw campaign names
@@ -41,6 +66,8 @@ It uses only neutral identifiers:
 - segments: `segment_a`, `segment_b`, ...
 - regions: generic numeric region codes
 - channels: generic source-medium strings such as `google / cpc` and `facebook / paid`
+
+The synthetic sample is intended for demo and paper-pipeline reproduction. It is not a drop-in replacement for the interactive app unless it is transformed into the application column schema.
 
 ## Synthetic Schema
 

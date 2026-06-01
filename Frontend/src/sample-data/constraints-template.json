@@ -1,0 +1,98 @@
+{
+  "week": "2024-W48",
+  "global": {
+    "totalBudget": 180000,
+    "minTotalBudget": 150000,
+    "minROI": 30,
+    "minROAS": 2.0
+  },
+  "campaigns": {
+    "camp-001": {
+      "minSpend": 7000,
+      "maxSpend": 12000,
+      "priority": 1,
+      "locked": false
+    },
+    "camp-008": {
+      "minSpend": 10000,
+      "maxSpend": 20000,
+      "priority": 1,
+      "locked": false
+    },
+    "camp-018": {
+      "minSpend": 12000,
+      "maxSpend": 25000,
+      "priority": 1,
+      "locked": false
+    },
+    "camp-020": {
+      "minSpend": 2000,
+      "maxSpend": 5000,
+      "priority": 3,
+      "locked": false
+    },
+    "camp-021": {
+      "minSpend": 2000,
+      "maxSpend": 5000,
+      "priority": 3,
+      "locked": false
+    }
+  },
+  "segments": {
+    "Mobile": {
+      "minSpend": 80000,
+      "maxSpend": 120000,
+      "targetShare": 55
+    },
+    "Desktop": {
+      "minSpend": 50000,
+      "maxSpend": 80000,
+      "targetShare": 35
+    },
+    "Tablet": {
+      "minSpend": 10000,
+      "maxSpend": 30000,
+      "targetShare": 10
+    }
+  },
+  "regions": {
+    "Seoul": {
+      "minSpend": 40000,
+      "required": true
+    },
+    "USA": {
+      "minSpend": 50000,
+      "required": true
+    },
+    "Busan": {
+      "minSpend": 15000,
+      "required": true
+    },
+    "Japan": {
+      "minSpend": 20000,
+      "required": true
+    },
+    "Incheon": {
+      "minSpend": 10000,
+      "required": false
+    },
+    "Daegu": {
+      "minSpend": 8000,
+      "required": false
+    }
+  },
+  "customRules": [
+    {
+      "id": "rule-001",
+      "description": "Black Friday and Cyber Monday combined budget should not exceed 40% of total",
+      "type": "inequality",
+      "formula": "camp-001 + camp-002 + camp-003 + camp-008 + camp-009 <= 72000"
+    },
+    {
+      "id": "rule-002",
+      "description": "Premium Brand Launch must have at least 15% of total budget",
+      "type": "inequality",
+      "formula": "camp-018 + camp-019 >= 27000"
+    }
+  ]
+}

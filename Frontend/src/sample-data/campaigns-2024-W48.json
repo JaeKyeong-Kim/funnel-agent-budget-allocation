@@ -1,0 +1,280 @@
+{
+  "week": "2024-W48",
+  "campaigns": [
+    {
+      "id": "camp-001",
+      "campaign": "Black Friday Special",
+      "segment": "Mobile",
+      "region": "Seoul",
+      "spend": 8500,
+      "impressions": 425000,
+      "clicks": 12750,
+      "conversions": 510,
+      "conversionValue": 76500
+    },
+    {
+      "id": "camp-002",
+      "campaign": "Black Friday Special",
+      "segment": "Desktop",
+      "region": "Seoul",
+      "spend": 6200,
+      "impressions": 310000,
+      "clicks": 9300,
+      "conversions": 372,
+      "conversionValue": 55800
+    },
+    {
+      "id": "camp-003",
+      "campaign": "Black Friday Special",
+      "segment": "Tablet",
+      "region": "Seoul",
+      "spend": 3100,
+      "impressions": 155000,
+      "clicks": 4650,
+      "conversions": 186,
+      "conversionValue": 27900
+    },
+    {
+      "id": "camp-004",
+      "campaign": "Winter Collection",
+      "segment": "Mobile",
+      "region": "Busan",
+      "spend": 5400,
+      "impressions": 270000,
+      "clicks": 8100,
+      "conversions": 243,
+      "conversionValue": 36450
+    },
+    {
+      "id": "camp-005",
+      "campaign": "Winter Collection",
+      "segment": "Desktop",
+      "region": "Busan",
+      "spend": 4300,
+      "impressions": 215000,
+      "clicks": 6450,
+      "conversions": 194,
+      "conversionValue": 29100
+    },
+    {
+      "id": "camp-006",
+      "campaign": "Holiday Gift Guide",
+      "segment": "Mobile",
+      "region": "Incheon",
+      "spend": 7200,
+      "impressions": 360000,
+      "clicks": 10800,
+      "conversions": 432,
+      "conversionValue": 64800
+    },
+    {
+      "id": "camp-007",
+      "campaign": "Holiday Gift Guide",
+      "segment": "Desktop",
+      "region": "Incheon",
+      "spend": 5800,
+      "impressions": 290000,
+      "clicks": 8700,
+      "conversions": 348,
+      "conversionValue": 52200
+    },
+    {
+      "id": "camp-008",
+      "campaign": "Cyber Monday Sale",
+      "segment": "Mobile",
+      "region": "USA",
+      "spend": 12000,
+      "impressions": 600000,
+      "clicks": 18000,
+      "conversions": 900,
+      "conversionValue": 135000
+    },
+    {
+      "id": "camp-009",
+      "campaign": "Cyber Monday Sale",
+      "segment": "Desktop",
+      "region": "USA",
+      "spend": 9500,
+      "impressions": 475000,
+      "clicks": 14250,
+      "conversions": 712,
+      "conversionValue": 106800
+    },
+    {
+      "id": "camp-010",
+      "campaign": "Year End Clearance",
+      "segment": "Mobile",
+      "region": "Japan",
+      "spend": 6800,
+      "impressions": 340000,
+      "clicks": 10200,
+      "conversions": 306,
+      "conversionValue": 45900
+    },
+    {
+      "id": "camp-011",
+      "campaign": "Year End Clearance",
+      "segment": "Desktop",
+      "region": "Japan",
+      "spend": 5200,
+      "impressions": 260000,
+      "clicks": 7800,
+      "conversions": 234,
+      "conversionValue": 35100
+    },
+    {
+      "id": "camp-012",
+      "campaign": "New Year Promo",
+      "segment": "Mobile",
+      "region": "Seoul",
+      "spend": 9200,
+      "impressions": 460000,
+      "clicks": 13800,
+      "conversions": 552,
+      "conversionValue": 82800
+    },
+    {
+      "id": "camp-013",
+      "campaign": "New Year Promo",
+      "segment": "Desktop",
+      "region": "Seoul",
+      "spend": 7100,
+      "impressions": 355000,
+      "clicks": 10650,
+      "conversions": 426,
+      "conversionValue": 63900
+    },
+    {
+      "id": "camp-014",
+      "campaign": "Tech Week Special",
+      "segment": "Mobile",
+      "region": "Daegu",
+      "spend": 4900,
+      "impressions": 245000,
+      "clicks": 7350,
+      "conversions": 294,
+      "conversionValue": 44100
+    },
+    {
+      "id": "camp-015",
+      "campaign": "Tech Week Special",
+      "segment": "Desktop",
+      "region": "Daegu",
+      "spend": 3800,
+      "impressions": 190000,
+      "clicks": 5700,
+      "conversions": 228,
+      "conversionValue": 34200
+    },
+    {
+      "id": "camp-016",
+      "campaign": "Flash Sale Weekend",
+      "segment": "Mobile",
+      "region": "Seoul",
+      "spend": 11000,
+      "impressions": 550000,
+      "clicks": 16500,
+      "conversions": 660,
+      "conversionValue": 99000
+    },
+    {
+      "id": "camp-017",
+      "campaign": "Flash Sale Weekend",
+      "segment": "Tablet",
+      "region": "Seoul",
+      "spend": 4500,
+      "impressions": 225000,
+      "clicks": 6750,
+      "conversions": 270,
+      "conversionValue": 40500
+    },
+    {
+      "id": "camp-018",
+      "campaign": "Premium Brand Launch",
+      "segment": "Desktop",
+      "region": "USA",
+      "spend": 15000,
+      "impressions": 750000,
+      "clicks": 22500,
+      "conversions": 1125,
+      "conversionValue": 168750
+    },
+    {
+      "id": "camp-019",
+      "campaign": "Premium Brand Launch",
+      "segment": "Mobile",
+      "region": "USA",
+      "spend": 13500,
+      "impressions": 675000,
+      "clicks": 20250,
+      "conversions": 1012,
+      "conversionValue": 151800
+    },
+    {
+      "id": "camp-020",
+      "campaign": "Student Discount",
+      "segment": "Mobile",
+      "region": "Busan",
+      "spend": 3200,
+      "impressions": 160000,
+      "clicks": 4800,
+      "conversions": 144,
+      "conversionValue": 21600
+    },
+    {
+      "id": "camp-021",
+      "campaign": "Student Discount",
+      "segment": "Desktop",
+      "region": "Busan",
+      "spend": 2600,
+      "impressions": 130000,
+      "clicks": 3900,
+      "conversions": 117,
+      "conversionValue": 17550
+    },
+    {
+      "id": "camp-022",
+      "campaign": "VIP Member Exclusive",
+      "segment": "Mobile",
+      "region": "Japan",
+      "spend": 8700,
+      "impressions": 435000,
+      "clicks": 13050,
+      "conversions": 652,
+      "conversionValue": 97800
+    },
+    {
+      "id": "camp-023",
+      "campaign": "VIP Member Exclusive",
+      "segment": "Desktop",
+      "region": "Japan",
+      "spend": 6900,
+      "impressions": 345000,
+      "clicks": 10350,
+      "conversions": 517,
+      "conversionValue": 77550
+    },
+    {
+      "id": "camp-024",
+      "campaign": "Early Bird Special",
+      "segment": "Mobile",
+      "region": "Incheon",
+      "spend": 5600,
+      "impressions": 280000,
+      "clicks": 8400,
+      "conversions": 336,
+      "conversionValue": 50400
+    },
+    {
+      "id": "camp-025",
+      "campaign": "Early Bird Special",
+      "segment": "Tablet",
+      "region": "Incheon",
+      "spend": 2800,
+      "impressions": 140000,
+      "clicks": 4200,
+      "conversions": 168,
+      "conversionValue": 25200
+    }
+  ]
+}

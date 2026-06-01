@@ -4,3 +4,7 @@ __pycache__
 *.pyc
 demo_outputs
 reports
+Frontend/node_modules
+Frontend/dist
+Backend/app/__pycache__
+Backend/app/services/__pycache__

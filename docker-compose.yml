@@ -1,9 +1,24 @@
 services:
-  edmond:
+  backend:
     build:
-      context: .
-      dockerfile: Dockerfile
-    working_dir: /workspace
+      context: ./Backend
+    environment:
+      DATASET_PATH: /data/Dataset/campaign_data.csv
+      USE_WEEKLY_FILES: "true"
+      WEEK_WINDOW: "0"
+      APP_ENV: development
+      APP_TIMEZONE: Asia/Seoul
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      NEWSAPI_KEY: ${NEWSAPI_KEY:-}
     volumes:
-      - .:/workspace
-    tty: true
+      - ./Dataset:/data/Dataset
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./Frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"

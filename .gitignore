@@ -7,3 +7,6 @@ build/
 demo_outputs/
 reports/
 *.log
+Dataset/
+Frontend/node_modules/
+Frontend/dist/
